@@ -1,0 +1,68 @@
+[
+  {
+    "id": "prod_001",
+    "name": "Chronos Minimalist Watch",
+    "price": 149.99,
+    "description": "A refined timepiece combining Scandinavian design with high-quality components. Features a genuine leather strap and a clean wooden-texture accent dial.",
+    "category": "Accessories",
+    "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80",
+    "rating": 4.8,
+    "reviews": 124,
+    "inStock": true
+  },
+  {
+    "id": "prod_002",
+    "name": "Aero Sound Pro Headphones",
+    "price": 299.99,
+    "description": "Experience absolute acoustic precision. Active hybrid noise cancelling, 40-hour battery life, and ultra-plush memory foam earcups for all-day comfort.",
+    "category": "Electronics",
+    "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80",
+    "rating": 4.9,
+    "reviews": 312,
+    "inStock": true
+  },
+  {
+    "id": "prod_003",
+    "name": "Omni Smart Home Speaker",
+    "price": 89.99,
+    "description": "Smart, voice-activated speaker with immersive 360-degree sound projection. Blends beautifully into any room aesthetic with a minimalist fabric finish.",
+    "category": "Electronics",
+    "image": "https://images.unsplash.com/photo-1543512214-318c7553f230?w=600&auto=format&fit=crop&q=80",
+    "rating": 4.6,
+    "reviews": 88,
+    "inStock": true
+  },
+  {
+    "id": "prod_004",
+    "name": "Nomad Canvas Backpack",
+    "price": 119.50,
+    "description": "Handcrafted heavy-duty waxed canvas backpack with Italian leather trim. Features an integrated laptop sleeve and convenient side pockets for water bottles.",
+    "category": "Apparel",
+    "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&auto=format&fit=crop&q=80",
+    "rating": 4.7,
+    "reviews": 142,
+    "inStock": true
+  },
+  {
+    "id": "prod_005",
+    "name": "Tactile Mechanical Keyboard",
+    "price": 179.99,
+    "description": "A high-performance mechanical keyboard featuring hot-swappable tactile switches, dynamic RGB backlighting, and a premium solid aluminum frame.",
+    "category": "Electronics",
+    "image": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600&auto=format&fit=crop&q=80",
+    "rating": 4.8,
+    "reviews": 210,
+    "inStock": true
+  },
+  {
+    "id": "prod_006",
+    "name": "Horizon Smart Sunglasses",
+    "price": 129.00,
+    "description": "Stylish polarized sunglasses equipped with micro-speakers and Bluetooth connectivity. Enjoy music and take calls discreetly while shielding your eyes.",
+    "category": "Accessories",
+    "image": "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&auto=format&fit=crop&q=80",
+    "rating": 4.5,
+    "reviews": 64,
+    "inStock": true
+  }
+]

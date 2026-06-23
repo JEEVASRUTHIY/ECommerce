@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraStore | Premium Modern E-Commerce</title>
+  <meta name="description" content="Discover curated minimal essentials for your workspace and lifestyle. Fast shipping and premium quality guaranteed.">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Home Page Specific Hero Styles */
+    .hero {
+      position: relative;
+      background: radial-gradient(circle at 80% 20%, rgba(37, 99, 235, 0.08) 0%, transparent 50%),
+                  radial-gradient(circle at 10% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 50%),
+                  var(--surface);
+      padding: 120px 0 80px;
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-content {
+      max-width: 600px;
+      z-index: 10;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 24px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      color: var(--secondary);
+      margin-bottom: 24px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, var(--primary) 0%, #4f46e5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 18px;
+      color: var(--text-muted);
+      margin-bottom: 40px;
+      line-height: 1.6;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+    }
+
+    .hero-image-container {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 45%;
+      height: 500px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-image-card {
+      position: relative;
+      width: 400px;
+      height: 400px;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: var(--shadow-premium);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: var(--transition-bounce);
+    }
+
+    .hero-image-card:hover {
+      transform: translateY(-10px) rotate(2deg);
+    }
+
+    .hero-image-card img {
+      width: 85%;
+      height: 85%;
+      object-fit: contain;
+      border-radius: var(--radius-md);
+      filter: drop-shadow(0 20px 30px rgba(15, 23, 42, 0.15));
+    }
+
+    .hero-circle-bg {
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.2) 0%, rgba(79, 70, 229, 0.1) 100%);
+      filter: blur(40px);
+      z-index: 1;
+    }
+
+    /* Categories Section */
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 56px;
+    }
+
+    .section-title {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--secondary);
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      font-size: 16px;
+      color: var(--text-muted);
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .category-card {
+      position: relative;
+      height: 320px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition-bounce);
+      cursor: pointer;
+    }
+
+    .category-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .category-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .category-card:hover .category-img {
+      transform: scale(1.08);
+    }
+
+    .category-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.8) 0%, rgba(15, 23, 42, 0.2) 60%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 32px;
+      color: var(--surface);
+    }
+
+    .category-name {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .category-count {
+      font-size: 14px;
+      color: #94a3b8;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Features Section */
+    .features {
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+
+    .feature-card {
+      text-align: center;
+      padding: 40px 24px;
+    }
+
+    .feature-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-md);
+      background-color: var(--primary-light);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 24px;
+      transition: var(--transition);
+    }
+
+    .feature-card:hover .feature-icon {
+      transform: rotateY(180deg);
+      background-color: var(--primary);
+      color: var(--surface);
+    }
+
+    .feature-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 12px;
+    }
+
+    .feature-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Responsiveness for index.html */
+    @media (max-width: 992px) {
+      .hero {
+        padding: 80px 0;
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero-content {
+        max-width: 100%;
+        margin-bottom: 50px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .hero-title {
+        font-size: 44px;
+      }
+      .hero-image-container {
+        position: relative;
+        transform: none;
+        top: 0;
+        right: 0;
+        width: 100%;
+        height: 350px;
+      }
+      .hero-image-card {
+        width: 320px;
+        height: 320px;
+      }
+      .hero-circle-bg {
+        width: 350px;
+        height: 350px;
+      }
+      .categories-grid {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+        margin: 0 auto;
+      }
+      .features-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .feature-card {
+        border-bottom: 1px solid var(--border);
+      }
+      .feature-card:last-child {
+        border-bottom: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header id="main-header">
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        Aura<span>Store</span><span class="logo-dot"></span>
+      </a>
+      
+      <nav>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="pages/products.html" class="nav-link">Products</a></li>
+          <li><a href="pages/cart.html" class="nav-link">Cart</a></li>
+          <li><a href="pages/checkout.html" class="nav-link">Checkout</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="pages/cart.html" class="cart-icon-wrapper" aria-label="Shopping Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge" id="cart-badge-count">0</span>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content animated">
+        <div class="hero-tag">
+          <i class="fa-solid fa-sparkles"></i> Essential Aesthetics
+        </div>
+        <h1 class="hero-title">Elevate Your Space with <span>Minimal</span> Style</h1>
+        <p class="hero-desc">Discover our curated collection of workspace and lifestyle essentials. Handcrafted, high performance, and designed to look beautiful on any desk.</p>
+        <div class="hero-buttons">
+          <a href="pages/products.html" class="btn btn-primary">Shop Collection <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="#categories" class="btn btn-secondary">Categories</a>
+        </div>
+      </div>
+      
+      <div class="hero-image-container">
+        <div class="hero-circle-bg"></div>
+        <div class="hero-image-card">
+          <!-- Premium headphone image -->
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80" alt="Featured Headphone">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="section" id="categories">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Shop by Category</h2>
+        <p class="section-subtitle">Find precisely what you need from our beautifully designed catalog collections.</p>
+      </div>
+      
+      <div class="categories-grid">
+        <!-- Category Electronics -->
+        <a href="pages/products.html?category=Electronics" class="category-card">
+          <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600&auto=format&fit=crop&q=80" alt="Electronics" class="category-img">
+          <div class="category-overlay">
+            <span class="category-count">3 Products</span>
+            <h3 class="category-name">Electronics</h3>
+          </div>
+        </a>
+
+        <!-- Category Apparel -->
+        <a href="pages/products.html?category=Apparel" class="category-card">
+          <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&auto=format&fit=crop&q=80" alt="Apparel" class="category-img">
+          <div class="category-overlay">
+            <span class="category-count">1 Product</span>
+            <h3 class="category-name">Apparel</h3>
+          </div>
+        </a>
+
+        <!-- Category Accessories -->
+        <a href="pages/products.html?category=Accessories" class="category-card">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80" alt="Accessories" class="category-img">
+          <div class="category-overlay">
+            <span class="category-count">2 Products</span>
+            <h3 class="category-name">Accessories</h3>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Banner -->
+  <section class="section features">
+    <div class="container">
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-truck-fast"></i></div>
+          <h3 class="feature-title">Free Express Shipping</h3>
+          <p class="feature-desc">Enjoy complimentary express delivery on all orders over $150. Fast, secure, and fully tracked.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3 class="feature-title">Secure Checkouts</h3>
+          <p class="feature-desc">Your payment details are protected with bank-grade encryption algorithms. Shop with complete peace of mind.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-rotate-left"></i></div>
+          <h3 class="feature-title">30-Day Easy Returns</h3>
+          <p class="feature-desc">Not absolutely in love with your item? Return it in its original packaging within 30 days, no questions asked.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          Aura<span>Store</span><span class="logo-dot"></span>
+        </a>
+        <p>AuraStore is a modern showcase of refined desk gear and lifestyle products. Designed to optimize your productivity and visual harmony.</p>
+      </div>
+      <div>
+        <h4 class="footer-heading">Shop</h4>
+        <ul class="footer-links">
+          <li><a href="pages/products.html?category=Electronics">Electronics</a></li>
+          <li><a href="pages/products.html?category=Apparel">Apparel</a></li>
+          <li><a href="pages/products.html?category=Accessories">Accessories</a></li>
+          <li><a href="pages/products.html">All Products</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Company</h4>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Support Hub</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Stay Connected</h4>
+        <p style="font-size: 14px; color: #94a3b8; margin-bottom: 12px;">Sign up for our newsletter to get early access to product releases.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!'); this.reset();">
+          <input type="email" placeholder="Your email address" required>
+          <button type="submit">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 AuraStore Inc. All rights reserved.</p>
+      <div style="display:flex; gap: 16px; font-size: 18px;">
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-pinterest"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

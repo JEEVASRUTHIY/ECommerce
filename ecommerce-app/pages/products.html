@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products | AuraStore</title>
+  <meta name="description" content="Browse our catalog of modern minimal workspace products. Find tech accessories, office setup gear, and minimalist apparel.">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/products.css">
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header id="main-header">
+    <div class="container navbar">
+      <a href="../index.html" class="logo">
+        Aura<span>Store</span><span class="logo-dot"></span>
+      </a>
+      
+      <nav>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="products.html" class="nav-link active">Products</a></li>
+          <li><a href="cart.html" class="nav-link">Cart</a></li>
+          <li><a href="checkout.html" class="nav-link">Checkout</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-icon-wrapper" aria-label="Shopping Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge" id="cart-badge-count">0</span>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Catalog Section -->
+  <main class="container catalog-container">
+    
+    <!-- Title Area & Admin Trigger -->
+    <div class="catalog-header animated">
+      <div class="catalog-title-area">
+        <h1>Our Catalog</h1>
+        <p>Curated minimalist essentials for the modern lifestyle.</p>
+      </div>
+      <div class="catalog-controls">
+        <button class="btn btn-primary" id="open-add-modal-btn">
+          <i class="fa-solid fa-plus"></i> Add New Product
+        </button>
+      </div>
+    </div>
+
+    <!-- Search & Filter Controls -->
+    <div class="filters-row animated" style="animation-delay: 0.1s">
+      <!-- Search -->
+      <div class="search-bar">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="search-input" placeholder="Search products by name or category...">
+      </div>
+
+      <!-- Categories & Sorting -->
+      <div class="category-tabs" id="category-tabs">
+        <button class="tab-btn active" data-category="all">All Items</button>
+        <button class="tab-btn" data-category="Electronics">Electronics</button>
+        <button class="tab-btn" data-category="Apparel">Apparel</button>
+        <button class="tab-btn" data-category="Accessories">Accessories</button>
+      </div>
+
+      <div>
+        <select id="sort-select" class="sort-select" aria-label="Sort products">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating-desc">Customer Rating</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="products-grid animated" id="products-grid" style="animation-delay: 0.2s">
+      <!-- Cards rendered dynamically by JS -->
+    </div>
+
+  </main>
+
+  <!-- Admin Add Product Modal -->
+  <div class="modal-overlay" id="add-product-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3>Add New Product</h3>
+        <button class="modal-close" id="close-modal-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="add-product-form">
+          <div class="form-group">
+            <label for="prod-name">Product Name *</label>
+            <input type="text" id="prod-name" required placeholder="e.g. Modernist Mechanical Pencil">
+          </div>
+          
+          <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div>
+              <label for="prod-price">Price ($) *</label>
+              <input type="number" id="prod-price" min="0.01" step="0.01" required placeholder="e.g. 29.99">
+            </div>
+            <div>
+              <label for="prod-category">Category *</label>
+              <select id="prod-category" required>
+                <option value="" disabled selected>Select category</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Apparel">Apparel</option>
+                <option value="Accessories">Accessories</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="prod-image">Product Image URL *</label>
+            <input type="url" id="prod-image" required placeholder="https://images.unsplash.com/... or similar URL">
+            <p style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">
+              Tip: You can use any public image URL or Unsplash image (e.g., https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600)
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label for="prod-desc">Product Description *</label>
+            <textarea id="prod-desc" rows="4" required placeholder="Write a clean, descriptive product summary..."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" id="cancel-form-btn">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Product</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notifications container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo">
+          Aura<span>Store</span><span class="logo-dot"></span>
+        </a>
+        <p>AuraStore is a modern showcase of refined desk gear and lifestyle products. Designed to optimize your productivity and visual harmony.</p>
+      </div>
+      <div>
+        <h4 class="footer-heading">Shop</h4>
+        <ul class="footer-links">
+          <li><a href="products.html?category=Electronics">Electronics</a></li>
+          <li><a href="products.html?category=Apparel">Apparel</a></li>
+          <li><a href="products.html?category=Accessories">Accessories</a></li>
+          <li><a href="products.html">All Products</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Company</h4>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Support Hub</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Stay Connected</h4>
+        <p style="font-size: 14px; color: #94a3b8; margin-bottom: 12px;">Sign up for our newsletter to get early access to product releases.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!'); this.reset();">
+          <input type="email" placeholder="Your email address" required>
+          <button type="submit">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 AuraStore Inc. All rights reserved.</p>
+      <div style="display:flex; gap: 16px; font-size: 18px;">
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-pinterest"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script type="module" src="../assets/js/main.js"></script>
+  <script type="module" src="../assets/js/products.js"></script>
+</body>
+</html>

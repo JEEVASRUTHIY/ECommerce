@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart | AuraStore</title>
+  <meta name="description" content="View items in your shopping cart. Manage quantities, apply promo codes, and check out.">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/cart.css">
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header id="main-header">
+    <div class="container navbar">
+      <a href="../index.html" class="logo">
+        Aura<span>Store</span><span class="logo-dot"></span>
+      </a>
+      
+      <nav>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="products.html" class="nav-link">Products</a></li>
+          <li><a href="cart.html" class="nav-link active">Cart</a></li>
+          <li><a href="checkout.html" class="nav-link">Checkout</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-icon-wrapper" aria-label="Shopping Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge" id="cart-badge-count">0</span>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="container">
+    
+    <div class="cart-title-section animated">
+      <h1>Shopping Cart</h1>
+    </div>
+
+    <!-- Active Cart Layout -->
+    <div class="cart-layout animated" id="active-cart-layout" style="animation-delay: 0.1s">
+      <!-- Left Column: Items List -->
+      <div class="cart-items-container" id="cart-items-list">
+        <!-- Rendered dynamically by cart.js -->
+      </div>
+
+      <!-- Right Column: Cart Summary Card -->
+      <div class="summary-card">
+        <h3 class="summary-title">Order Summary</h3>
+        
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        
+        <div class="summary-row">
+          <span>Estimated Shipping</span>
+          <span id="cart-shipping">$0.00</span>
+        </div>
+
+        <div class="summary-row" id="discount-row" style="display: none; color: var(--success);">
+          <span>Discount (10% - AURA10)</span>
+          <span id="cart-discount">-$0.00</span>
+        </div>
+
+        <div class="summary-row total">
+          <span>Total</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+
+        <!-- Promo Code Input -->
+        <div class="promo-container">
+          <input type="text" id="promo-input" placeholder="Promo code (try AURA10)">
+          <button id="promo-apply-btn">Apply</button>
+        </div>
+
+        <a href="checkout.html" class="btn btn-primary" style="width: 100%; text-align: center;">
+          Proceed to Checkout <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        
+        <div style="text-align: center; margin-top: 16px;">
+          <a href="products.html" style="font-size: 14px; color: var(--text-muted); font-weight: 500;">
+            <i class="fa-solid fa-angle-left"></i> Continue Shopping
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty Cart Screen -->
+    <div class="empty-cart animated" id="empty-cart-layout" style="display: none;">
+      <i class="fa-solid fa-bag-shopping"></i>
+      <h2>Your Cart is Empty</h2>
+      <p>Looks like you haven't added any products to your shopping cart yet.</p>
+      <a href="products.html" class="btn btn-primary">
+        Go to Products Catalog <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo">
+          Aura<span>Store</span><span class="logo-dot"></span>
+        </a>
+        <p>AuraStore is a modern showcase of refined desk gear and lifestyle products. Designed to optimize your productivity and visual harmony.</p>
+      </div>
+      <div>
+        <h4 class="footer-heading">Shop</h4>
+        <ul class="footer-links">
+          <li><a href="products.html?category=Electronics">Electronics</a></li>
+          <li><a href="products.html?category=Apparel">Apparel</a></li>
+          <li><a href="products.html?category=Accessories">Accessories</a></li>
+          <li><a href="products.html">All Products</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Company</h4>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Support Hub</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Stay Connected</h4>
+        <p style="font-size: 14px; color: #94a3b8; margin-bottom: 12px;">Sign up for our newsletter to get early access to product releases.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!'); this.reset();">
+          <input type="email" placeholder="Your email address" required>
+          <button type="submit">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 AuraStore Inc. All rights reserved.</p>
+      <div style="display:flex; gap: 16px; font-size: 18px;">
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-pinterest"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script type="module" src="../assets/js/main.js"></script>
+  <script type="module" src="../assets/js/cart.js"></script>
+</body>
+</html>

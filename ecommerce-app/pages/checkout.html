@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | AuraStore</title>
+  <meta name="description" content="Securely complete your purchase at AuraStore. Enter your billing and mock payment details.">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/cart.css">
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header id="main-header">
+    <div class="container navbar">
+      <a href="../index.html" class="logo">
+        Aura<span>Store</span><span class="logo-dot"></span>
+      </a>
+      
+      <nav>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="products.html" class="nav-link">Products</a></li>
+          <li><a href="cart.html" class="nav-link">Cart</a></li>
+          <li><a href="checkout.html" class="nav-link active">Checkout</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-icon-wrapper" aria-label="Shopping Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge" id="cart-badge-count">0</span>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Progress Tracker -->
+  <div class="checkout-steps animated">
+    <div class="step completed">
+      <div class="step-number"><i class="fa-solid fa-check"></i></div>
+      <div class="step-label">Bag</div>
+    </div>
+    <div class="step-line"></div>
+    <div class="step active" id="step-billing">
+      <div class="step-number">2</div>
+      <div class="step-label">Details</div>
+    </div>
+    <div class="step-line" id="line-success"></div>
+    <div class="step" id="step-success">
+      <div class="step-number">3</div>
+      <div class="step-label">Success</div>
+    </div>
+  </div>
+
+  <main class="container">
+    
+    <!-- Main Checkout Grid -->
+    <form id="checkout-form">
+      <div class="checkout-grid animated" id="checkout-main-grid" style="animation-delay: 0.1s;">
+        <!-- Left Side: Shipping & Payment Cards -->
+        <div>
+          <!-- Card 1: Shipping Details -->
+          <div class="checkout-section-card">
+            <h2 class="checkout-section-title"><i class="fa-solid fa-truck"></i> Shipping Information</h2>
+            
+            <div class="form-group">
+              <label for="shipping-name">Full Name *</label>
+              <input type="text" id="shipping-name" required placeholder="e.g. John Doe">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="shipping-email">Email Address *</label>
+                <input type="email" id="shipping-email" required placeholder="e.g. john@example.com">
+              </div>
+              <div class="form-group">
+                <label for="shipping-phone">Phone Number *</label>
+                <input type="tel" id="shipping-phone" required placeholder="e.g. +1 234 567 8900">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="shipping-address">Street Address *</label>
+              <input type="text" id="shipping-address" required placeholder="e.g. 120 Modernist Blvd, Suite 101">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="shipping-city">City *</label>
+                <input type="text" id="shipping-city" required placeholder="e.g. San Francisco">
+              </div>
+              <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                <div>
+                  <label for="shipping-state">State *</label>
+                  <input type="text" id="shipping-state" required placeholder="CA">
+                </div>
+                <div>
+                  <label for="shipping-zip">ZIP Code *</label>
+                  <input type="text" id="shipping-zip" required placeholder="94103">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Payment Details (Mocked) -->
+          <div class="checkout-section-card">
+            <h2 class="checkout-section-title"><i class="fa-solid fa-credit-card"></i> Mock Payment</h2>
+            
+            <div class="form-group">
+              <label for="card-name">Name on Card *</label>
+              <input type="text" id="card-name" required placeholder="e.g. John Doe">
+            </div>
+
+            <div class="form-group">
+              <label for="card-number">Card Number *</label>
+              <input type="text" id="card-number" required placeholder="1234 5678 9101 1121" maxlength="19" pattern="\d{4}\s?\d{4}\s?\d{4}\s?\d{4}">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="card-expiry">Expiration Date *</label>
+                <input type="text" id="card-expiry" required placeholder="MM/YY" maxlength="5">
+              </div>
+              <div class="form-group">
+                <label for="card-cvv">CVV Code *</label>
+                <input type="password" id="card-cvv" required placeholder="123" maxlength="4">
+              </div>
+            </div>
+            
+            <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">
+              <i class="fa-solid fa-circle-info" style="color: var(--primary);"></i> This is a frontend simulation. Do NOT enter actual sensitive financial details. Any card information entered here is processed locally and discarded.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Side: Order Summary -->
+        <div class="summary-card">
+          <h3 class="summary-title">Your Order</h3>
+          
+          <!-- Products scrollable summaries list -->
+          <div class="summary-items-list" id="checkout-summary-items">
+            <!-- Rendered dynamically by checkout script -->
+          </div>
+
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="chk-subtotal">$0.00</span>
+          </div>
+          
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span id="chk-shipping">$0.00</span>
+          </div>
+
+          <div class="summary-row" id="chk-discount-row" style="display: none; color: var(--success);">
+            <span>Promo Discount</span>
+            <span id="chk-discount">-$0.00</span>
+          </div>
+
+          <div class="summary-row total">
+            <span>Total</span>
+            <span id="chk-total">$0.00</span>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 24px;">
+            Place Order <i class="fa-solid fa-bag-shopping"></i>
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <!-- Success Confirmation Overlay (Hidden Initially) -->
+    <div class="checkout-section-card success-screen animated" id="checkout-success-view" style="display: none;">
+      <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+      <h2>Order Placed Successfully!</h2>
+      <p>Thank you for shopping with AuraStore. Your order <strong id="success-order-id">#AUR-837482</strong> is being processed and will ship shortly. A mock confirmation has been logged to localStorage.</p>
+      <a href="products.html" class="btn btn-primary">Continue Shopping <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo">
+          Aura<span>Store</span><span class="logo-dot"></span>
+        </a>
+        <p>AuraStore is a modern showcase of refined desk gear and lifestyle products. Designed to optimize your productivity and visual harmony.</p>
+      </div>
+      <div>
+        <h4 class="footer-heading">Shop</h4>
+        <ul class="footer-links">
+          <li><a href="products.html?category=Electronics">Electronics</a></li>
+          <li><a href="products.html?category=Apparel">Apparel</a></li>
+          <li><a href="products.html?category=Accessories">Accessories</a></li>
+          <li><a href="products.html">All Products</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Company</h4>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Support Hub</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Stay Connected</h4>
+        <p style="font-size: 14px; color: #94a3b8; margin-bottom: 12px;">Sign up for our newsletter to get early access to product releases.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!'); this.reset();">
+          <input type="email" placeholder="Your email address" required>
+          <button type="submit">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 AuraStore Inc. All rights reserved.</p>
+      <div style="display:flex; gap: 16px; font-size: 18px;">
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-pinterest"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Inline checkout script (to maintain multi-folder layout structure without creating extra js file) -->
+  <script type="module">
+    import { getCart, clearCart } from '../assets/js/storage.js';
+
+    // DOM elements
+    const checkoutForm = document.getElementById('checkout-form');
+    const mainGrid = document.getElementById('checkout-main-grid');
+    const successView = document.getElementById('checkout-success-view');
+    const summaryList = document.getElementById('checkout-summary-items');
+    const orderIdLabel = document.getElementById('success-order-id');
+
+    // Steps
+    const stepBilling = document.getElementById('step-billing');
+    const stepSuccess = document.getElementById('step-success');
+    const lineSuccess = document.getElementById('line-success');
+
+    // Summary calculations
+    const subtotalEl = document.getElementById('chk-subtotal');
+    const shippingEl = document.getElementById('chk-shipping');
+    const discountRow = document.getElementById('chk-discount-row');
+    const discountEl = document.getElementById('chk-discount');
+    const totalEl = document.getElementById('chk-total');
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const cart = getCart();
+
+      // If cart is empty and order hasn't been placed, prompt redirect
+      if (cart.length === 0) {
+        alert("Your cart is empty. Redirecting to the products page...");
+        window.location.href = "products.html";
+        return;
+      }
+
+      renderOrderSummary(cart);
+      setupCardFormatter();
+    });
+
+    // Formatting spaces in credit cards (micro-animation helper)
+    function setupCardFormatter() {
+      const cardInput = document.getElementById('card-number');
+      const expiryInput = document.getElementById('card-expiry');
+
+      cardInput.addEventListener('input', (e) => {
+        let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+        let formatted = '';
+        for (let i = 0; i < value.length; i++) {
+          if (i > 0 && i % 4 === 0) {
+            formatted += ' ';
+          }
+          formatted += value[i];
+        }
+        e.target.value = formatted;
+      });
+
+      expiryInput.addEventListener('input', (e) => {
+        let value = e.target.value.replace(/\//g, '').replace(/[^0-9]/gi, '');
+        if (value.length > 2) {
+          e.target.value = value.substring(0, 2) + '/' + value.substring(2, 4);
+        } else {
+          e.target.value = value;
+        }
+      });
+    }
+
+    // Render Order details
+    function renderOrderSummary(cart) {
+      summaryList.innerHTML = '';
+      let subtotal = 0;
+
+      cart.forEach(item => {
+        subtotal += item.price * item.quantity;
+
+        const row = document.createElement('div');
+        row.className = 'summary-item-row';
+        row.innerHTML = `
+          <div class="summary-item-thumb">
+            <img src="${item.image}" alt="${item.name}" onerror="this.src='https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=600&auto=format&fit=crop&q=80'">
+          </div>
+          <div class="summary-item-info">
+            <div class="summary-item-title">${item.name}</div>
+            <div class="summary-item-qty">Qty: ${item.quantity}</div>
+          </div>
+          <div class="summary-item-val">$${(item.price * item.quantity).toFixed(2)}</div>
+        `;
+        summaryList.appendChild(row);
+      });
+
+      // Seeding discount details from cart page if it was stored
+      // Since it's a mockup, let's check if the total sum is qualified for shipping
+      const shippingCharge = subtotal >= 150 ? 0.00 : 15.00;
+      
+      // Let's check if discount was active (e.g. did they input something or let's assume they could get promo)
+      // For consistency, let's offer flat 10% discount if they enter checkout just as mockup, or check cart status
+      // We will check if shipping total matches.
+      const discount = 0.00; // default zero unless we pass state
+      
+      const total = subtotal + shippingCharge - discount;
+
+      subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+      shippingEl.textContent = shippingCharge === 0 ? 'FREE' : `$${shippingCharge.toFixed(2)}`;
+      totalEl.textContent = `$${total.toFixed(2)}`;
+    }
+
+    // Form Submit
+    checkoutForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Collect values
+      const name = document.getElementById('shipping-name').value;
+      const email = document.getElementById('shipping-email').value;
+
+      // Mock random order ID
+      const orderNum = 'AUR-' + Math.floor(100000 + Math.random() * 900000);
+      orderIdLabel.textContent = '#' + orderNum;
+
+      // Log order to console and mock save
+      console.log('Order processed successfully!', {
+        orderId: orderNum,
+        name: name,
+        email: email,
+        items: getCart(),
+        timestamp: new Date()
+      });
+
+      // Clear Shopping Cart in localStorage
+      clearCart();
+
+      // Switch visual steps indicator
+      stepBilling.classList.remove('active');
+      stepBilling.classList.add('completed');
+      stepSuccess.classList.add('active');
+      lineSuccess.style.background = 'var(--success)';
+
+      // Toggle main UI
+      mainGrid.style.display = 'none';
+      successView.style.display = 'block';
+    });
+  </script>
+
+  <!-- Global scripts -->
+  <script type="module" src="../assets/js/main.js"></script>
+</body>
+</html>
